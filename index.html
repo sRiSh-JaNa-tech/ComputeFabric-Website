@@ -37,7 +37,7 @@
       "operatingSystem": "Windows, macOS, Linux",
       "softwareVersion": "0.2.0",
       "url": "https://computefabric.pages.dev/",
-      "downloadUrl": "https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/tag/v0.2.0",
+      "downloadUrl": "https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-win-x64.exe",
       "codeRepository": "https://github.com/sRiSh-JaNa-tech/ComputeFabric",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "description": "Open-source distributed Python notebook that pools idle laptops, GPU desktops, and cloud VMs into one compute cluster with zero inbound worker ports.",
@@ -55,9 +55,6 @@
     }
     </script>
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -116,16 +113,16 @@
                         distribute cells or <code class="mono">cf.map()</code> functions across other machines on your network or cloud VMs—with no accounts and no paid services.
                     </p>
                     <div class="hero-actions">
-                        <a href="#download" class="btn btn-primary">Download &amp; Install</a>
-                        <a href="/docs" class="btn btn-secondary">Read the Docs</a>
-                        <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/archive/refs/heads/main.zip" class="btn btn-subtle">Download ZIP</a>
+                        <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-win-x64.exe" class="btn btn-primary">Download Windows Setup (.exe)</a>
+                        <a href="#download" class="btn btn-secondary">All Install Options</a>
+                        <a href="/docs" class="btn btn-subtle">Read the Docs</a>
                     </div>
                     <div class="hero-meta-row">
                         <span>Apache 2.0 License</span>
                         <span>&middot;</span>
-                        <span>Windows, macOS &amp; Linux</span>
+                        <span>Self-Contained Windows Setup (No Python/Node Required)</span>
                         <span>&middot;</span>
-                        <span>Python 3.10+ or Docker</span>
+                        <span>macOS, Linux &amp; Docker</span>
                     </div>
                 </div>
 
@@ -138,21 +135,19 @@
                     </div>
 
                     <div class="install-box-panel active" data-tab-panel="win">
-                        <p class="install-box-note">Run natively as a desktop app in Chrome (no Docker required):</p>
+                        <p class="install-box-note">One-click Windows installer — bundles Python 3.11 &amp; Node.js 22 with zero prerequisites:</p>
                         <div class="code-block" style="margin:0;">
                             <div class="code-block-header">
-                                <span>PowerShell</span>
-                                <button type="button" class="copy-btn" data-copy-target="hero-win">Copy</button>
+                                <span>Windows 10 / 11 (64-bit)</span>
+                                <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest" target="_blank" rel="noopener noreferrer" class="text-link" style="font-size:0.8rem;">Release notes &rarr;</a>
                             </div>
-                            <pre><code id="hero-win">git clone https://github.com/sRiSh-JaNa-tech/ComputeFabric.git
-cd ComputeFabric\computefabric
-pip install -e .
-.\scripts\setup_desktop_app.ps1
-python -m computefabric_app start</code></pre>
+                            <pre><code>1. Download ComputeFabric-Setup-win-x64.exe
+2. Double-click to install (no admin rights required)
+3. Launch ComputeFabric Notebook from your Desktop icon</code></pre>
                         </div>
                         <div class="install-box-footer">
-                            <span>Requires Python 3.10+ &amp; Node.js 20+</span>
-                            <a href="/docs#install-native" class="text-link">Step-by-step guide &rarr;</a>
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-win-x64.exe" class="btn btn-sm btn-primary">Download Setup (.exe)</a>
+                            <a href="/docs#install-native" class="text-link">CLI / source install &rarr;</a>
                         </div>
                     </div>
 
@@ -207,16 +202,16 @@ docker compose -f docker-compose.head.yml up --build -d</code></pre>
                 <div class="download-grid">
                     <article class="dl-card">
                         <div class="dl-card-head">
-                            <h3>1. Local Desktop App</h3>
+                            <h3>1. Windows Setup (.exe)</h3>
                         </div>
-                        <p>Runs locally on your laptop and launches into Chrome with a Desktop icon. Ideal for everyday notebooks and hosting a LAN cluster.</p>
+                        <p>Single-file self-contained installer that sets up a Desktop &amp; Start Menu icon and launches straight into your browser.</p>
                         <ul class="dl-reqs">
-                            <li>Python 3.10+ and Node.js 20+</li>
-                            <li>No Docker required</li>
-                            <li>Works 100% offline</li>
+                            <li>Bundles Python 3.11 &amp; Node.js 22 LTS — zero prerequisites</li>
+                            <li>No Docker, Git, or admin rights required</li>
+                            <li>Includes <code>computefabric</code> CLI &amp; works 100% offline</li>
                         </ul>
                         <div class="dl-card-actions">
-                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/archive/refs/heads/main.zip" class="btn btn-sm btn-primary">Download ZIP</a>
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-win-x64.exe" class="btn btn-sm btn-primary">Download Setup (.exe)</a>
                             <a href="/docs#install-native" class="btn btn-sm btn-secondary">Install Guide</a>
                         </div>
                     </article>

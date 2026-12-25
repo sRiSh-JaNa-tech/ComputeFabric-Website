@@ -45,9 +45,6 @@
     }
     </script>
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -100,7 +97,7 @@
                 <div class="docs-group-title">Getting Started</div>
                 <ul class="docs-nav-list">
                     <li data-keywords="requirements python node docker browser"><a href="#prerequisites">Prerequisites</a></li>
-                    <li data-keywords="download zip git clone github"><a href="#download-source">Downloading ComputeFabric</a></li>
+                    <li data-keywords="download setup exe installer zip git clone github"><a href="#download-source">Downloading ComputeFabric</a></li>
                     <li data-keywords="windows macos linux native desktop app chrome shortcut"><a href="#install-native">Install: Desktop App (No Docker)</a></li>
                     <li data-keywords="docker compose head container"><a href="#install-docker">Install: Docker Head</a></li>
                     <li data-keywords="lan worker laptop join auto discovery"><a href="#connect-lan-workers">Connecting LAN Workers</a></li>
@@ -168,13 +165,13 @@
                             </tr>
                             <tr>
                                 <td><strong>Python</strong></td>
-                                <td>Python 3.10 or newer</td>
+                                <td>Bundled in Windows Setup (<code>3.10+</code> for macOS/Linux)</td>
                                 <td>Not required on host</td>
                                 <td>Python 3.10 or newer</td>
                             </tr>
                             <tr>
                                 <td><strong>Node.js</strong></td>
-                                <td>Node.js 20 or newer (22+ recommended)</td>
+                                <td>Bundled in Windows Setup (<code>20+</code> for macOS/Linux)</td>
                                 <td>Not required on host</td>
                                 <td>Not required</td>
                             </tr>
@@ -206,9 +203,24 @@
             <!-- 2. Downloading ComputeFabric -->
             <section id="download-source">
                 <h2>2. Downloading ComputeFabric</h2>
-                <p>You can download ComputeFabric using Git (recommended for easy updates) or as a direct ZIP archive.</p>
+                <p>For Windows laptops, download the single-file Setup installer—no Python, Node.js, Git, or ZIP extraction needed. On macOS, Linux, or when developing from source, clone the repository with Git.</p>
 
-                <h3>Option A: Clone with Git (Recommended)</h3>
+                <h3>Option A: Windows Single-File Setup (Recommended for Windows)</h3>
+                <ol>
+                    <li>Download the self-contained installer: <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-win-x64.exe" class="text-link">ComputeFabric-Setup-win-x64.exe</a>.</li>
+                    <li>Double-click the downloaded <code>.exe</code> and follow the wizard (installs per-user with no admin UAC prompt required).</li>
+                    <li>Click <strong>Finish</strong> to launch ComputeFabric Notebook immediately, or use the new <strong>ComputeFabric Notebook</strong> Desktop / Start Menu icon anytime.</li>
+                </ol>
+                <div class="admonition tip">
+                    <div class="admonition-title">Zero Prerequisites &amp; Built-In pip</div>
+                    <p>
+                        The Windows Setup bundles a standalone Python 3.11 runtime and Node.js 22 LTS. You can install additional packages
+                        such as <code>pandas</code>, <code>scikit-learn</code>, or <code>torch</code> directly inside any notebook cell using <code>%pip install ...</code>,
+                        and uninstall cleanly anytime from Windows Settings &rarr; Apps.
+                    </p>
+                </div>
+
+                <h3>Option B: Clone with Git (macOS, Linux, Docker &amp; Developers)</h3>
                 <div class="code-block">
                     <div class="code-block-header">
                         <span>Terminal / PowerShell</span>
@@ -218,12 +230,11 @@
 cd ComputeFabric/computefabric</code></pre>
                 </div>
 
-                <h3>Option B: Download ZIP (No Git Required)</h3>
-                <ol>
-                    <li>Download the latest archive: <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/archive/refs/heads/main.zip" class="text-link">ComputeFabric-main.zip</a>.</li>
-                    <li>Extract the ZIP folder anywhere on your computer (for example, <code>C:\ComputeFabric</code> or <code>~/ComputeFabric</code>).</li>
-                    <li>Open a terminal inside the extracted <code>ComputeFabric-main/computefabric</code> folder.</li>
-                </ol>
+                <h3>Option C: Source ZIP Archive</h3>
+                <p>
+                    Prefer a raw source archive without Git? Download <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/archive/refs/heads/main.zip" class="text-link">ComputeFabric-main.zip</a>,
+                    extract it, and open a terminal inside <code>ComputeFabric-main/computefabric</code>.
+                </p>
             </section>
 
             <!-- 3. Install Native Desktop App -->
@@ -239,9 +250,13 @@ cd ComputeFabric/computefabric</code></pre>
                         <button type="button" class="os-tab-btn" role="tab" aria-selected="false" data-tab-btn="native-unix">macOS &amp; Linux</button>
                     </div>
                     <div class="os-tab-panel active" data-tab-panel="native-win">
+                        <p style="margin-bottom:0.75rem;">
+                            <strong>Fastest path:</strong> Download and run <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-win-x64.exe" class="text-link">ComputeFabric-Setup-win-x64.exe</a>.
+                            If you prefer installing from source in PowerShell instead:
+                        </p>
                         <div class="code-block">
                             <div class="code-block-header">
-                                <span>PowerShell (inside computefabric\)</span>
+                                <span>PowerShell (from source, inside computefabric\)</span>
                                 <button type="button" class="copy-btn" data-copy-target="cmd-native-win">Copy</button>
                             </div>
                             <pre><code id="cmd-native-win"># 1. Install Python dependencies and CLI commands
@@ -357,7 +372,7 @@ docker compose -f docker-compose.head.yml up --build -d</code></pre>
                             </div>
                             <pre><code id="cmd-lan-win"># Use "auto" for automatic discovery, or explicit ws://&lt;HEAD_IP&gt;:18780 (or :8000 for Docker Head)
 $env:COMM_SERVER_URL = "auto"
-$env:CF_CLUSTER_TOKEN = "computefabric-lan-secret"
+$env:CF_CLUSTER_TOKEN = "&lt;YOUR_CLUSTER_TOKEN&gt;"
 $env:CF_NODE_NAME = "alice-laptop"
 $env:WORKER_CPUS = "4.0"
 $env:WORKER_MEMORY = "4G"
@@ -372,7 +387,7 @@ docker compose -f docker-compose.worker.yml up --build -d</code></pre>
                                 <button type="button" class="copy-btn" data-copy-target="cmd-lan-unix">Copy</button>
                             </div>
                             <pre><code id="cmd-lan-unix">COMM_SERVER_URL="auto" \
-CF_CLUSTER_TOKEN="computefabric-lan-secret" \
+CF_CLUSTER_TOKEN="&lt;YOUR_CLUSTER_TOKEN&gt;" \
 CF_NODE_NAME="alice-laptop" \
 WORKER_CPUS="4.0" \
 WORKER_MEMORY="4G" \
@@ -388,7 +403,7 @@ docker compose -f docker-compose.worker.yml up --build -d</code></pre>
                         <button type="button" class="copy-btn" data-copy-target="cmd-lan-native">Copy</button>
                     </div>
                     <pre><code id="cmd-lan-native">pip install -e ./computefabric
-cf-cloud-worker run --mode client --head-url auto --token "computefabric-lan-secret" --name "alice-laptop"</code></pre>
+cf-cloud-worker run --mode client --head-url auto --token "&lt;YOUR_CLUSTER_TOKEN&gt;" --name "alice-laptop"</code></pre>
                 </div>
 
                 <div class="admonition tip">
@@ -752,7 +767,7 @@ for o in outcomes:
                             <tr><th>Variable</th><th>Applies To</th><th>Default</th><th>Description</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td><code>CF_CLUSTER_TOKEN</code></td><td>Head &amp; Worker</td><td><code>computefabric-lan-secret</code></td><td>Shared cluster secret required for worker discovery and authentication.</td></tr>
+                            <tr><td><code>CF_CLUSTER_TOKEN</code></td><td>Head &amp; Worker</td><td>Required (no default)</td><td>Shared cluster secret required for worker discovery and authentication. Generate with <code>openssl rand -hex 32</code>.</td></tr>
                             <tr><td><code>CF_CLUSTER_NAME</code></td><td>Head</td><td><code>ComputeFabric-LAN</code></td><td>Display name for your cluster.</td></tr>
                             <tr><td><code>CF_WORKSPACE_DIR</code></td><td>Head</td><td><code>~/ComputeFabric</code></td><td>Default folder shown in the Workspace Files sidebar.</td></tr>
                             <tr><td><code>COMM_SERVER_URL</code></td><td>Worker</td><td><code>auto</code></td><td><code>auto</code> for LAN discovery, or explicit <code>ws://&lt;HEAD_IP&gt;:&lt;PORT&gt;</code>.</td></tr>
