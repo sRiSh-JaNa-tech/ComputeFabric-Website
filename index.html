@@ -113,16 +113,14 @@
                         distribute cells or <code class="mono">cf.map()</code> functions across other machines on your network or cloud VMs—with no accounts and no paid services.
                     </p>
                     <div class="hero-actions">
-                        <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-win-x64.exe" class="btn btn-primary">Download Windows Setup (.exe)</a>
-                        <a href="#download" class="btn btn-secondary">All Install Options</a>
+                        <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-win-x64.exe" class="btn btn-primary">Download for Windows (.exe)</a>
+                        <a href="#download" class="btn btn-secondary">macOS &amp; Linux Setups</a>
                         <a href="/docs" class="btn btn-subtle">Read the Docs</a>
                     </div>
                     <div class="hero-meta-row">
                         <span>Apache 2.0 License</span>
                         <span>&middot;</span>
-                        <span>Self-Contained Windows Setup (No Python/Node Required)</span>
-                        <span>&middot;</span>
-                        <span>macOS, Linux &amp; Docker</span>
+                        <span>Self-Contained Setups for Windows, macOS &amp; Linux (No Python/Node Required)</span>
                     </div>
                 </div>
 
@@ -130,7 +128,8 @@
                 <div class="hero-install-box" data-tab-group>
                     <div class="install-box-tabs" role="tablist" aria-label="Install method">
                         <button type="button" class="install-tab-btn active" role="tab" aria-selected="true" data-tab-btn="win">Windows</button>
-                        <button type="button" class="install-tab-btn" role="tab" aria-selected="false" data-tab-btn="unix">macOS / Linux</button>
+                        <button type="button" class="install-tab-btn" role="tab" aria-selected="false" data-tab-btn="macos">macOS</button>
+                        <button type="button" class="install-tab-btn" role="tab" aria-selected="false" data-tab-btn="linux">Linux</button>
                         <button type="button" class="install-tab-btn" role="tab" aria-selected="false" data-tab-btn="docker">Docker</button>
                     </div>
 
@@ -151,22 +150,37 @@
                         </div>
                     </div>
 
-                    <div class="install-box-panel" data-tab-panel="unix">
-                        <p class="install-box-note">Build once and launch ComputeFabric directly in your browser:</p>
+                    <div class="install-box-panel" data-tab-panel="macos">
+                        <p class="install-box-note">Native macOS <code>.dmg</code> app bundle — bundles Python 3.11 &amp; Node.js 22 (zero prerequisites):</p>
                         <div class="code-block" style="margin:0;">
                             <div class="code-block-header">
-                                <span>Bash / Zsh</span>
-                                <button type="button" class="copy-btn" data-copy-target="hero-unix">Copy</button>
+                                <span>macOS 12+ (Apple Silicon &amp; Intel)</span>
+                                <a href="/docs#download-source" class="text-link" style="font-size:0.8rem;">First-launch tip &rarr;</a>
                             </div>
-                            <pre><code id="hero-unix">git clone https://github.com/sRiSh-JaNa-tech/ComputeFabric.git
-cd ComputeFabric/computefabric
-(cd comm_server &amp;&amp; npm install &amp;&amp; npm run build)
-pip install -e .
-python -m computefabric_app start</code></pre>
+                            <pre><code>1. Download ComputeFabric-Setup-macos-arm64.dmg (or x64)
+2. Drag ComputeFabric.app into Applications
+3. Right-click &rarr; Open to launch ComputeFabric Notebook</code></pre>
                         </div>
-                        <div class="install-box-footer">
-                            <span>Opens automatically in Chrome</span>
-                            <a href="/docs#install-native" class="text-link">Full install docs &rarr;</a>
+                        <div class="install-box-footer" style="flex-wrap:wrap;gap:8px;">
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-macos-arm64.dmg" class="btn btn-sm btn-primary">Apple Silicon (.dmg)</a>
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-macos-x64.dmg" class="btn btn-sm btn-secondary">Intel (.dmg)</a>
+                        </div>
+                    </div>
+
+                    <div class="install-box-panel" data-tab-panel="linux">
+                        <p class="install-box-note">Self-contained Linux setup — bundles Python 3.11 &amp; Node.js 22 with Desktop menu icon:</p>
+                        <div class="code-block" style="margin:0;">
+                            <div class="code-block-header">
+                                <span>Linux x86_64 (No sudo required)</span>
+                                <button type="button" class="copy-btn" data-copy-target="hero-linux">Copy</button>
+                            </div>
+                            <pre><code id="hero-linux">curl -fLO https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-linux-x86_64.run
+chmod +x ComputeFabric-Setup-linux-x86_64.run
+./ComputeFabric-Setup-linux-x86_64.run</code></pre>
+                        </div>
+                        <div class="install-box-footer" style="flex-wrap:wrap;gap:8px;">
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-linux-x86_64.run" class="btn btn-sm btn-primary">Linux Setup (.run)</a>
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-linux-amd64.deb" class="btn btn-sm btn-secondary">Ubuntu / Debian (.deb)</a>
                         </div>
                     </div>
 
@@ -202,17 +216,20 @@ docker compose -f docker-compose.head.yml up --build -d</code></pre>
                 <div class="download-grid">
                     <article class="dl-card">
                         <div class="dl-card-head">
-                            <h3>1. Windows Setup (.exe)</h3>
+                            <h3>1. Desktop Setups (Win / macOS / Linux)</h3>
                         </div>
-                        <p>Single-file self-contained installer that sets up a Desktop &amp; Start Menu icon and launches straight into your browser.</p>
+                        <p>Single-file self-contained installers that bundle Python 3.11 &amp; Node.js 22 LTS and launch straight into your browser.</p>
                         <ul class="dl-reqs">
-                            <li>Bundles Python 3.11 &amp; Node.js 22 LTS — zero prerequisites</li>
-                            <li>No Docker, Git, or admin rights required</li>
-                            <li>Includes <code>computefabric</code> CLI &amp; works 100% offline</li>
+                            <li><strong>Windows:</strong> <code>.exe</code> setup wizard (Desktop &amp; Start Menu icon)</li>
+                            <li><strong>macOS:</strong> Native <code>.dmg</code> with <code>ComputeFabric.app</code> (Apple Silicon &amp; Intel)</li>
+                            <li><strong>Linux:</strong> One-file <code>.run</code> (no sudo) &amp; Ubuntu/Debian <code>.deb</code></li>
                         </ul>
-                        <div class="dl-card-actions">
-                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-win-x64.exe" class="btn btn-sm btn-primary">Download Setup (.exe)</a>
-                            <a href="/docs#install-native" class="btn btn-sm btn-secondary">Install Guide</a>
+                        <div class="dl-card-actions" style="flex-wrap:wrap;">
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-win-x64.exe" class="btn btn-sm btn-primary">Windows (.exe)</a>
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-macos-arm64.dmg" class="btn btn-sm btn-secondary">macOS M1–M4 (.dmg)</a>
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-macos-x64.dmg" class="btn btn-sm btn-secondary">macOS Intel (.dmg)</a>
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-linux-x86_64.run" class="btn btn-sm btn-secondary">Linux (.run)</a>
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-linux-amd64.deb" class="btn btn-sm btn-secondary">Linux (.deb)</a>
                         </div>
                     </article>
 

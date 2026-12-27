@@ -165,13 +165,13 @@
                             </tr>
                             <tr>
                                 <td><strong>Python</strong></td>
-                                <td>Bundled in Windows Setup (<code>3.10+</code> for macOS/Linux)</td>
+                                <td>Bundled in Windows, macOS &amp; Linux Setups (zero prerequisites)</td>
                                 <td>Not required on host</td>
-                                <td>Python 3.10 or newer</td>
+                                <td>Bundled in <code>.run</code>/<code>.deb</code> (or 3.10+ for pip)</td>
                             </tr>
                             <tr>
                                 <td><strong>Node.js</strong></td>
-                                <td>Bundled in Windows Setup (<code>20+</code> for macOS/Linux)</td>
+                                <td>Bundled in Windows, macOS &amp; Linux Setups (zero prerequisites)</td>
                                 <td>Not required on host</td>
                                 <td>Not required</td>
                             </tr>
@@ -203,24 +203,51 @@
             <!-- 2. Downloading ComputeFabric -->
             <section id="download-source">
                 <h2>2. Downloading ComputeFabric</h2>
-                <p>For Windows laptops, download the single-file Setup installer—no Python, Node.js, Git, or ZIP extraction needed. On macOS, Linux, or when developing from source, clone the repository with Git.</p>
+                <p>Download the self-contained single-file Setup installer for Windows, macOS, or Linux—no Python, Node.js, Git, or ZIP extraction required. Developers who want to build from source can clone with Git below.</p>
 
-                <h3>Option A: Windows Single-File Setup (Recommended for Windows)</h3>
+                <h3>Option A: Windows Single-File Setup (.exe)</h3>
                 <ol>
                     <li>Download the self-contained installer: <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-win-x64.exe" class="text-link">ComputeFabric-Setup-win-x64.exe</a>.</li>
                     <li>Double-click the downloaded <code>.exe</code> and follow the wizard (installs per-user with no admin UAC prompt required).</li>
                     <li>Click <strong>Finish</strong> to launch ComputeFabric Notebook immediately, or use the new <strong>ComputeFabric Notebook</strong> Desktop / Start Menu icon anytime.</li>
                 </ol>
+
+                <h3>Option B: macOS Desktop Setup (.dmg — Apple Silicon &amp; Intel)</h3>
+                <ol>
+                    <li>Download the native macOS disk image for your Mac:
+                        <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-macos-arm64.dmg" class="text-link">ComputeFabric-Setup-macos-arm64.dmg</a> (Apple Silicon M1/M2/M3/M4) or
+                        <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-macos-x64.dmg" class="text-link">ComputeFabric-Setup-macos-x64.dmg</a> (Intel).
+                    </li>
+                    <li>Open the <code>.dmg</code> and drag <strong>ComputeFabric.app</strong> into your <strong>Applications</strong> folder.</li>
+                    <li>Open <strong>ComputeFabric</strong> from Applications or Spotlight. On first launch (since open-source builds are ad-hoc signed), right-click <strong>ComputeFabric.app &rarr; Open</strong>, or run once in Terminal: <code>xattr -dr com.apple.quarantine /Applications/ComputeFabric.app</code>.</li>
+                </ol>
+
+                <h3>Option C: Linux Desktop Setup (.run &amp; .deb)</h3>
+                <p>Choose either the universal zero-sudo <code>.run</code> installer or the Debian/Ubuntu <code>.deb</code> package:</p>
+                <ul>
+                    <li><strong>Universal Linux x86_64 (<code>.run</code>, no sudo):</strong> <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-linux-x86_64.run" class="text-link">ComputeFabric-Setup-linux-x86_64.run</a> — installs to <code>~/.local/share/computefabric-app</code>, creates a Desktop menu icon, and launches immediately.</li>
+                    <li><strong>Ubuntu / Debian (<code>.deb</code>):</strong> <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-linux-amd64.deb" class="text-link">ComputeFabric-Setup-linux-amd64.deb</a> — install via <code>sudo apt install ./ComputeFabric-Setup-linux-amd64.deb</code>.</li>
+                </ul>
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span>Linux Quick Install (.run)</span>
+                        <button type="button" class="copy-btn" data-copy-target="cmd-linux-run">Copy</button>
+                    </div>
+                    <pre><code id="cmd-linux-run">curl -fLO https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-linux-x86_64.run
+chmod +x ComputeFabric-Setup-linux-x86_64.run
+./ComputeFabric-Setup-linux-x86_64.run</code></pre>
+                </div>
+
                 <div class="admonition tip">
                     <div class="admonition-title">Zero Prerequisites &amp; Built-In pip</div>
                     <p>
-                        The Windows Setup bundles a standalone Python 3.11 runtime and Node.js 22 LTS. You can install additional packages
+                        All Windows, macOS, and Linux Desktop Setups bundle a standalone Python 3.11 runtime and Node.js 22 LTS. You can install additional packages
                         such as <code>pandas</code>, <code>scikit-learn</code>, or <code>torch</code> directly inside any notebook cell using <code>%pip install ...</code>,
-                        and uninstall cleanly anytime from Windows Settings &rarr; Apps.
+                        and verify every installer against the published <code>SHA256SUMS*.txt</code> files on GitHub Releases.
                     </p>
                 </div>
 
-                <h3>Option B: Clone with Git (macOS, Linux, Docker &amp; Developers)</h3>
+                <h3>Option D: Clone with Git or Download Source ZIP (Developers &amp; Docker)</h3>
                 <div class="code-block">
                     <div class="code-block-header">
                         <span>Terminal / PowerShell</span>
@@ -229,8 +256,6 @@
                     <pre><code id="cmd-clone">git clone https://github.com/sRiSh-JaNa-tech/ComputeFabric.git
 cd ComputeFabric/computefabric</code></pre>
                 </div>
-
-                <h3>Option C: Source ZIP Archive</h3>
                 <p>
                     Prefer a raw source archive without Git? Download <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/archive/refs/heads/main.zip" class="text-link">ComputeFabric-main.zip</a>,
                     extract it, and open a terminal inside <code>ComputeFabric-main/computefabric</code>.
@@ -270,6 +295,14 @@ python -m computefabric_app start</code></pre>
                         </div>
                     </div>
                     <div class="os-tab-panel" data-tab-panel="native-unix">
+                        <p style="margin-bottom:0.75rem;">
+                            <strong>Fastest path:</strong> Download the self-contained
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-macos-arm64.dmg" class="text-link">macOS Apple Silicon (.dmg)</a>,
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-macos-x64.dmg" class="text-link">macOS Intel (.dmg)</a>,
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-linux-x86_64.run" class="text-link">Linux (.run)</a>, or
+                            <a href="https://github.com/sRiSh-JaNa-tech/ComputeFabric/releases/latest/download/ComputeFabric-Setup-linux-amd64.deb" class="text-link">Ubuntu/Debian (.deb)</a> setup.
+                            If you prefer installing from source instead:
+                        </p>
                         <div class="code-block">
                             <div class="code-block-header">
                                 <span>Bash / Zsh (inside computefabric/)</span>
