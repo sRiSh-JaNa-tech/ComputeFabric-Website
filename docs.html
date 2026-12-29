@@ -829,13 +829,28 @@ for o in outcomes:
                         <tbody>
                             <tr>
                                 <td><code>computefabric start</code></td>
-                                <td><code>--port</code>, <code>--workspace</code>, <code>--app-window</code>, <code>--no-browser</code>, <code>--foreground</code></td>
-                                <td>Starts ComputeFabric (or reuses an existing running instance) and opens Chrome.</td>
+                                <td><code>--port</code>, <code>--workspace</code>, <code>--lan</code>, <code>--app-window</code>, <code>--no-browser</code>, <code>--foreground</code></td>
+                                <td>Starts ComputeFabric (loopback-only by default; pass <code>--lan</code> to expose to LAN workers) and opens Chrome.</td>
                             </tr>
                             <tr>
                                 <td><code>computefabric status</code></td>
-                                <td>—</td>
-                                <td>Prints JSON status including active URL, port, and workspace directory.</td>
+                                <td><code>--show-token</code></td>
+                                <td>Prints JSON status including active URL, port, and workspace directory (token redacted unless <code>--show-token</code> is passed).</td>
+                            </tr>
+                            <tr>
+                                <td><code>computefabric restart</code></td>
+                                <td><code>--port</code>, <code>--workspace</code>, <code>--lan</code>, <code>--no-browser</code></td>
+                                <td>Cleanly stops and restarts the local ComputeFabric Head &amp; Notebook servers.</td>
+                            </tr>
+                            <tr>
+                                <td><code>computefabric logs</code></td>
+                                <td><code>--service {all,comm,notebook}</code>, <code>--tail N</code></td>
+                                <td>Prints recent log lines from CommServer and Notebook services.</td>
+                            </tr>
+                            <tr>
+                                <td><code>computefabric tls-init</code></td>
+                                <td><code>--out-dir</code>, <code>--san</code>, <code>--days</code></td>
+                                <td>Generates a local Cluster CA, Head TLS cert/key, and Worker mTLS client cert/key.</td>
                             </tr>
                             <tr>
                                 <td><code>computefabric stop</code></td>
@@ -865,8 +880,8 @@ for o in outcomes:
                         <tbody>
                             <tr>
                                 <td><code>cf-cloud-worker run</code></td>
-                                <td><code>--mode {server,client}</code>, <code>--listen-port 8765</code>, <code>--head-url</code>, <code>--token</code>, <code>--name</code>, <code>--max-concurrent</code>, <code>--gpu-per-task</code>, <code>--on-start</code>, <code>--on-disconnect</code>, <code>--no-supervisor</code></td>
-                                <td>Runs a supervised worker with automatic crash recovery.</td>
+                                <td><code>--mode {server,client}</code>, <code>--listen-port 8765</code>, <code>--head-url</code>, <code>--token</code>, <code>--name</code>, <code>--max-concurrent</code>, <code>--gpu-per-task</code>, <code>--tls-ca</code>, <code>--tls-cert</code>, <code>--tls-key</code>, <code>--mtls</code>, <code>--on-start</code>, <code>--on-disconnect</code>, <code>--no-supervisor</code></td>
+                                <td>Runs a supervised worker with automatic crash recovery and optional TLS/mTLS transport.</td>
                             </tr>
                             <tr>
                                 <td><code>cf-cloud-worker cluster-up</code></td>
@@ -909,6 +924,10 @@ for o in outcomes:
                             <tr><td><code>CF_DISCOVERY_SUBNET</code></td><td>LAN Worker</td><td>Auto</td><td>Optional CIDR (e.g. <code>192.168.1.0/24</code>) when Wi-Fi blocks UDP broadcasts.</td></tr>
                             <tr><td><code>CF_HEAD_CANDIDATES</code></td><td>LAN Worker</td><td>Empty</td><td>Comma-separated candidate Head IPs for direct discovery checks.</td></tr>
                             <tr><td><code>WORKER_CPUS</code> / <code>WORKER_MEMORY</code></td><td>Docker Worker</td><td><code>4.0</code> / <code>4G</code></td><td>Docker Compose CPU and memory limits for worker containers.</td></tr>
+                            <tr><td><code>CF_DEVELOPER_TOKENS</code> / <code>CF_VIEWER_TOKENS</code></td><td>Notebook Head</td><td>Empty</td><td>Comma-separated tokens (or JSON <code>CF_RBAC_USERS</code>) enabling multi-user <code>admin</code> / <code>developer</code> / <code>viewer</code> RBAC.</td></tr>
+                            <tr><td><code>CF_TLS_CERT</code> / <code>CF_TLS_KEY</code> / <code>CF_TLS_CA</code></td><td>Head &amp; Worker</td><td>Empty</td><td>PEM certificate/key/CA paths for native HTTPS/WSS and mutual TLS (<code>CF_MTLS_REQUIRED=true</code>).</td></tr>
+                            <tr><td><code>CF_BLOB_MAX_GB</code> / <code>CF_ARTIFACT_STORE_S3_URL</code></td><td>Head</td><td><code>10</code> / Empty</td><td>Local SHA-256 blob store LRU quota (GB) and optional S3/MinIO/R2 artifact bucket prefix.</td></tr>
+                            <tr><td><code>CF_RUNPOD_API_KEY</code> / <code>CF_VAST_API_KEY</code></td><td>Head</td><td>Empty</td><td>Optional provider API keys for automatic idle shutdown and Cloud Burst stop actions on RunPod / Vast.ai.</td></tr>
                         </tbody>
                     </table>
                 </div>
