@@ -280,17 +280,17 @@ docker compose -f docker-compose.head.yml up --build -d</code></pre>
                     <div class="cap-item">
                         <h3>
                             <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                            <span>Simple Python API</span>
+                            <span>Simple Python API &amp; @cf.remote</span>
                         </h3>
-                        <p>Use <code class="mono">cf.map()</code>, <code class="mono">cf.submit()</code>, <code class="mono">cf.gather()</code>, and <code class="mono">cf.cluster_info()</code> inside any cell. Falls back cleanly to local execution when no workers are attached.</p>
+                        <p>Use checkpointed <code class="mono">cf.map()</code>, <code class="mono">@cf.remote</code>, <code class="mono">cf.map_parquet()</code>, and <code class="mono">cf.torchrun()</code> inside any cell—with zero cluster YAML and clean local fallback.</p>
                     </div>
 
                     <div class="cap-item">
                         <h3>
-                            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
-                            <span>Complete Offline Workbench</span>
+                            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M8.5 14h7"/></svg>
+                            <span>Built-In Experiment Tracking &amp; Blobs</span>
                         </h3>
-                        <p>Multi-tab notebooks and CodeMirror file editing, searchable Variable Inspector with DataFrame previews, step debugger, integrated terminal, checkpoints, and 5 export formats.</p>
+                        <p>Log parameters, live SVG metric curves, and SHA-256 verified binary artifacts via <code class="mono">cf.start_run()</code> and <code class="mono">cf.put_blob()</code>—100% offline in SQLite with CSV &amp; MLflow JSON export.</p>
                     </div>
 
                     <div class="cap-item">
@@ -304,26 +304,80 @@ docker compose -f docker-compose.head.yml up --build -d</code></pre>
                     <div class="cap-item">
                         <h3>
                             <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                            <span>Cloud Lifecycle Hooks</span>
+                            <span>Cloud Burst &amp; Idle Auto-Shutdown</span>
                         </h3>
-                        <p>Stop and restart AWS EC2 or cloud VMs freely. Configure built-in EC2 or custom shell hooks so ComputeFabric automatically resolves new IPs and updates firewall rules.</p>
+                        <p>Auto-resolve dynamic EC2 IPs, burst to AWS EC2 / RunPod / Vast.ai GPUs on demand, and automatically stop idle cloud VMs after N minutes so you never pay for forgotten GPUs.</p>
                     </div>
 
                     <div class="cap-item">
                         <h3>
-                            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="1.5"/><rect x="2" y="14" width="20" height="7" rx="1.5"/></svg>
-                            <span>Cluster Package &amp; Ops Tools</span>
+                            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+                            <span>Complete Offline Workbench</span>
                         </h3>
-                        <p>Install missing packages across all connected workers in one click directly from a <code class="mono">ModuleNotFoundError</code>, tag worker groups, and run fleet maintenance commands.</p>
+                        <p>Multi-tab notebooks and CodeMirror file editing, searchable Variable Inspector with DataFrame previews, step debugger, integrated terminal, checkpoints, and 5 export formats.</p>
                     </div>
 
                     <div class="cap-item">
                         <h3>
                             <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                            <span>Resilient Worker Execution</span>
+                            <span>Audit Trail, Scoped Secrets &amp; mTLS</span>
                         </h3>
-                        <p>Supervised workers automatically recover from crashed subprocesses, support GPU-pinned scheduling (<code class="mono">require_gpu=True</code>), and bridge mixed Python 3.10–3.12 versions.</p>
+                        <p>Tamper-evident SHA-256 hash-chained audit log (SIEM JSONL export), tag/node-scoped encrypted secrets, opt-in multi-user RBAC, and built-in <code class="mono">cf-tls</code> mTLS support.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Honest Comparison Band -->
+        <section class="band band-subtle" id="compare">
+            <div class="container">
+                <div class="section-header">
+                    <h2>How ComputeFabric compares</h2>
+                    <p>Databricks, SageMaker, and Modal rent you managed cloud compute. ComputeFabric lets you pool the hardware you already own—plus any cloud—for free.</p>
+                </div>
+                <div class="table-scroll">
+                    <table class="docs-table" style="width:100%;">
+                        <thead>
+                            <tr>
+                                <th>Dimension</th>
+                                <th>Databricks / SageMaker / Vertex</th>
+                                <th>Modal / Anyscale</th>
+                                <th>ComputeFabric</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Where compute runs</strong></td>
+                                <td>Locked to one cloud vendor</td>
+                                <td>Proprietary paid GPU cloud</td>
+                                <td><strong>Your laptops + local GPUs + any cloud (AWS, RunPod, Vast.ai)</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Platform fee</strong></td>
+                                <td>Cloud VMs + DBU/platform markup</td>
+                                <td>Per-second serverless markup</td>
+                                <td><strong>$0 platform fee, Apache 2.0, zero accounts</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Offline &amp; data privacy</strong></td>
+                                <td>Cloud-only</td>
+                                <td>Cloud-only</td>
+                                <td><strong>100% local-first &amp; air-gap capable</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Setup time</strong></td>
+                                <td>VPCs, IAM roles, container images</td>
+                                <td>CLI login &amp; image definitions</td>
+                                <td><strong>Single-file .exe / .dmg / .run (bundles Python &amp; Node)</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Execution model</strong></td>
+                                <td>Heavy cluster spin-up / batch</td>
+                                <td>Cold-start serverless containers</td>
+                                <td><strong>Warm stateful kernels + per-cell routing + checkpointed cf.map()</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>

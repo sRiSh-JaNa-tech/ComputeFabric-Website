@@ -747,8 +747,8 @@ for o in outcomes:
                     </table>
                 </div>
 
-                <h3><code>cf.map(fn, items, chunk_size=None, timeout=300, fallback_local=True, require_gpu=False) -&gt; list</code></h3>
-                <p>Applies <code>fn(item)</code> to every element of <code>items</code> in parallel across connected workers and returns results in original input order.</p>
+                <h3><code>cf.map(fn, items, chunk_size=None, timeout=300, fallback_local=True, require_gpu=False, checkpoint_id=None, resume=True) -&gt; list</code></h3>
+                <p>Applies <code>fn(item)</code> to every element of <code>items</code> in parallel across connected workers and returns results in original input order. Pass <code>checkpoint_id="sweep-1"</code> to persist completed shards in SQLite so interrupted or spot-preempted runs resume automatically.</p>
                 <div class="table-scroll">
                     <table class="docs-table">
                         <thead>
@@ -775,6 +775,36 @@ for o in outcomes:
 
                 <h3><code>cf.gather(futures, timeout=None) -&gt; list</code></h3>
                 <p>Blocks until every <code>RemoteFuture</code> in <code>futures</code> completes and returns their results in submission order.</p>
+
+                <h3>Experiment Tracking: <code>cf.start_run()</code>, <code>cf.log_metric()</code>, <code>cf.log_artifact()</code></h3>
+                <p>Track hyperparameters, step metrics, and binary artifacts locally in SQLite (works both on Head and inside remote workers). Inspect live curves in the <strong>Experiments</strong> sidebar and export to CSV or MLflow JSON.</p>
+                <div class="code-block">
+                    <div class="code-block-header"><span>Python</span></div>
+                    <pre><code>with cf.start_run(experiment="resnet-sweep", name="lr-1e-3", params={"lr": 1e-3}) as run:
+    run.log_metrics({"val_loss": 0.21, "val_acc": 0.92}, step=1)
+    run.log_artifact("checkpoint.pt")</code></pre>
+                </div>
+
+                <h3>Content-Addressed Blobs &amp; Sharded Parquet: <code>cf.put_blob()</code>, <code>cf.get_blob()</code>, <code>cf.map_parquet()</code></h3>
+                <ul>
+                    <li><code>ref = cf.put_blob(path_or_bytes, name=None)</code> — streams data to the SHA-256 content-addressed Head store (optional S3/MinIO via <code>CF_ARTIFACT_STORE_S3_URL</code>).</li>
+                    <li><code>local_path = cf.get_blob(ref, as_bytes=False)</code> — fetches, SHA-256 verifies, and caches blobs on Head or any worker.</li>
+                    <li><code>cf.map_parquet(dir_or_glob, fn, checkpoint_id=None)</code> — distributes per-file Parquet/data partitions across connected workers.</li>
+                </ul>
+
+                <h3><code>@cf.remote(...)</code> &amp; Multi-Node PyTorch <code>cf.torchrun(...)</code></h3>
+                <ul>
+                    <li><code>@cf.remote(target="auto", require_gpu=False, gpu_mem_gb=0, auto_burst=None, idle_stop_min=None)</code> — wraps any function for direct remote call, <code>.submit()</code>, or <code>.map()</code> with zero cold-start on warm workers and optional cloud burst + idle auto-shutdown.</li>
+                    <li><code>cf.torchrun(code_or_fn, nodes="@all", nproc_per_node=1, master_port=29500)</code> — assigns <code>MASTER_ADDR</code>, <code>MASTER_PORT</code>, <code>WORLD_SIZE</code>, <code>NODE_RANK</code>, and <code>RANK</code> across participating workers.</li>
+                </ul>
+
+                <h3>Enterprise Security Controls (Audit Log, Scoped Secrets, RBAC &amp; mTLS)</h3>
+                <ul>
+                    <li><strong>Scoped Secrets:</strong> Set Systems Manager parameter scopes to <code>global</code>, <code>head-only</code>, <code>tag:&lt;tag&gt;</code>, or <code>node:&lt;nodeId&gt;</code>—enforced on every worker <code>cf.get_param()</code> call.</li>
+                    <li><strong>Tamper-Evident Audit Log:</strong> View and verify the SHA-256 hash-chained audit trail in <strong>Cluster Management &rarr; Audit Log</strong>, or export SIEM-ready JSONL at <code>/api/audit/export.jsonl</code>.</li>
+                    <li><strong>Multi-User RBAC:</strong> Set <code>CF_DEVELOPER_TOKENS</code>, <code>CF_VIEWER_TOKENS</code>, or <code>CF_RBAC_USERS</code> to enable <code>admin</code> / <code>developer</code> / <code>viewer</code> roles.</li>
+                    <li><strong>Zero-Nginx TLS / mTLS:</strong> Run <code>cf-tls init ./certs --host &lt;HEAD_IP&gt;</code> and set <code>CF_TLS_CERT</code>, <code>CF_TLS_KEY</code>, <code>CF_TLS_CA</code>, and <code>CF_MTLS_REQUIRED=true</code>.</li>
+                </ul>
 
                 <div class="admonition warning">
                     <div class="admonition-title">Writing Portable Remote Functions</div>
